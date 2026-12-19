@@ -53,4 +53,4 @@ gdbus call --session --dest org.gnome.Shell \
 
 ## License
 
-GPL-2.0-or-later
+MIT
