@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="logo/swap-screens-logo-256.png" alt="Swap Screens logo: two monitors with arrows between them" width="160">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="logo/swap-screens-logo-dark-256.png">
+    <img src="logo/swap-screens-logo-256.png" alt="Swap Screens logo: two monitors with arrows between them" width="160">
+  </picture>
 </p>
 
 <h1 align="center">Swap Screens</h1>
