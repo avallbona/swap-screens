@@ -1,4 +1,10 @@
-# Swap Screens
+<p align="center">
+  <img src="logo/swap-screens-logo-256.png" alt="Swap Screens logo: two monitors with arrows between them" width="160">
+</p>
+
+<h1 align="center">Swap Screens</h1>
+
+<p align="center">Swap the windows between your monitors with one shortcut.</p>
 
 A GNOME Shell extension that swaps the windows between your monitors, e.g. everything on
 the laptop screen moves to the external monitor and vice versa. Works on Wayland.
