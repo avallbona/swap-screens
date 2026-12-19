@@ -14,14 +14,6 @@ const IFACE = `
   </interface>
 </node>`;
 
-function isMaximized(w) {
-    if (typeof w.is_maximized === 'function')
-        return w.is_maximized();
-    if (typeof w.get_maximized === 'function')
-        return w.get_maximized() !== 0;
-    return false;
-}
-
 export default class SwapScreensExtension extends Extension {
     enable() {
         this._dbus = Gio.DBusExportedObject.wrapJSObject(IFACE, this);
@@ -64,7 +56,7 @@ export default class SwapScreensExtension extends Extension {
                 continue;
             const dst = (src + 1) % n;
 
-            if (isMaximized(w) || w.is_fullscreen()) {
+            if (w.is_maximized() || w.is_fullscreen()) {
                 w.move_to_monitor(dst);
             } else {
                 // Keep position and size relative to the work area so the layout
