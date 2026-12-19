@@ -1,0 +1,8 @@
+{
+  "uuid": "swap-screens@avallbona",
+  "name": "Swap Screens",
+  "description": "Swap the windows between monitors (e.g. laptop screen <-> external monitor). With more than two monitors, windows rotate to the next one. Exposes org.gnome.Shell.Extensions.SwapScreens.Swap over D-Bus.",
+  "shell-version": ["50"],
+  "url": "https://github.com/avallbona/swap-screens",
+  "version": 1
+}
