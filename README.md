@@ -15,40 +15,38 @@ Tested on GNOME Shell 50.
 
 ```sh
 git clone https://github.com/avallbona/swap-screens.git
-ln -s "$PWD/swap-screens" ~/.local/share/gnome-shell/extensions/swap-screens@avallbona
-gnome-extensions enable swap-screens@avallbona   # on Wayland: log out and back in first
+cd swap-screens
+gnome-extensions pack --force .
+gnome-extensions install --force swap-screens@avallbona.shell-extension.zip
 ```
+
+Log out and back in, then enable it:
+
+```sh
+gnome-extensions enable swap-screens@avallbona
+```
+
+Don't symlink the repo into the extensions folder: uninstalling the extension can then
+delete the repo's files.
 
 ## Usage
 
-The extension exposes a D-Bus method. The `bin/swap-screens` helper calls it:
+Press **Ctrl+Alt+A**. To change or disable the shortcut, open the extension's settings
+in the Extensions app, or run:
 
 ```sh
-cp bin/swap-screens ~/.local/bin/
-swap-screens
+gnome-extensions prefs swap-screens@avallbona
 ```
 
-or directly:
+### From scripts
+
+The extension also exposes a D-Bus method, which the optional `bin/swap-screens` helper
+calls:
 
 ```sh
 gdbus call --session --dest org.gnome.Shell \
   --object-path /org/gnome/Shell/Extensions/SwapScreens \
   --method org.gnome.Shell.Extensions.SwapScreens.Swap
-```
-
-### Keyboard shortcut
-
-Bind it in *Settings → Keyboard → Custom Shortcuts* with the command
-`~/.local/bin/swap-screens`, or from the terminal (this replaces your existing custom
-shortcuts list, so append to it if you have any):
-
-```sh
-p=/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/swap-screens/
-gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings "['$p']"
-s="org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$p"
-gsettings set "$s" name 'Swap screens'
-gsettings set "$s" command "$HOME/.local/bin/swap-screens"
-gsettings set "$s" binding '<Control><Alt>a'
 ```
 
 ## License

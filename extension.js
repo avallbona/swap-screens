@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import Gio from 'gi://Gio';
 import Meta from 'gi://Meta';
+import Shell from 'gi://Shell';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const IFACE = `
 <node>
@@ -24,9 +26,18 @@ export default class SwapScreensExtension extends Extension {
     enable() {
         this._dbus = Gio.DBusExportedObject.wrapJSObject(IFACE, this);
         this._dbus.export(Gio.DBus.session, '/org/gnome/Shell/Extensions/SwapScreens');
+
+        // Mutter follows changes to the setting, so a new shortcut applies at once.
+        this._settings = this.getSettings();
+        Main.wm.addKeybinding('swap-shortcut', this._settings,
+            Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
+            Shell.ActionMode.NORMAL,
+            () => this.Swap());
     }
 
     disable() {
+        Main.wm.removeKeybinding('swap-shortcut');
+        this._settings = null;
         this._dbus?.unexport();
         this._dbus = null;
     }
