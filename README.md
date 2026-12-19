@@ -11,7 +11,9 @@ the laptop screen moves to the external monitor and vice versa. Works on Wayland
 
 Tested on GNOME Shell 50.
 
-## Install
+## Manual install
+
+To install the extension from source:
 
 ```sh
 git clone https://github.com/avallbona/swap-screens.git
