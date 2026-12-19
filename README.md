@@ -17,13 +17,13 @@ Tested on GNOME Shell 50.
 git clone https://github.com/avallbona/swap-screens.git
 cd swap-screens
 gnome-extensions pack --force .
-gnome-extensions install --force swap-screens@avallbona.shell-extension.zip
+gnome-extensions install --force swap-screens@avallbona.github.io.shell-extension.zip
 ```
 
 Log out and back in, then enable it:
 
 ```sh
-gnome-extensions enable swap-screens@avallbona
+gnome-extensions enable swap-screens@avallbona.github.io
 ```
 
 Don't symlink the repo into the extensions folder: uninstalling the extension can then
@@ -35,7 +35,7 @@ Press **Ctrl+Alt+A**. To change or disable the shortcut, open the extension's se
 in the Extensions app, or run:
 
 ```sh
-gnome-extensions prefs swap-screens@avallbona
+gnome-extensions prefs swap-screens@avallbona.github.io
 ```
 
 ### From scripts

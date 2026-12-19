@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Swap the windows on the laptop screen and the external monitor (GNOME/Wayland).
-# Needs the "swap-screens@avallbona" GNOME Shell extension to be enabled.
+# Needs the "swap-screens@avallbona.github.io" GNOME Shell extension to be enabled.
 set -euo pipefail
 gdbus call --session \
   --dest org.gnome.Shell \
